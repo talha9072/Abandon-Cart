@@ -50,6 +50,7 @@
 	justify-content: center;
 	padding: 30px;
 }
+.cr-modal[hidden] { display: none; }
 .cr-modal-inner {
 	position: relative;
 	background: #fff;
