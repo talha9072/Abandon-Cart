@@ -92,6 +92,9 @@ class Jobs {
 
 			do_action( 'cr_cart_abandoned', (int) $cart->id, $cart );
 		}
+
+		// Refresh cached dashboard aggregates so new abandonments show at once.
+		$stats->bust_cache();
 	}
 
 	/**

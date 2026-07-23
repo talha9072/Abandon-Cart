@@ -125,5 +125,7 @@ class CartsPage {
 				( new EmailLogRepository() )->cancel_scheduled_for_cart( $id, 'marked_lost' );
 				break;
 		}
+		// Keep dashboard aggregates in sync after admin changes.
+		( new \CartRescue\Data\StatsRepository() )->bust_cache();
 	}
 }
