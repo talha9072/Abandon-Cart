@@ -24,7 +24,7 @@ class SettingsFields {
 			'general'  => array(
 				'label'  => __( 'General', 'cart-rescue' ),
 				'fields' => array(
-					'cutoff_minutes'        => array( 'type' => 'number', 'label' => __( 'Abandonment cutoff (minutes)', 'cart-rescue' ), 'min' => 15, 'max' => 1440, 'desc' => __( 'Idle time before a cart is considered abandoned (15–1440).', 'cart-rescue' ) ),
+					'cutoff_minutes'        => array( 'type' => 'number', 'label' => __( 'Abandonment cutoff (minutes)', 'cart-rescue' ), 'min' => 1, 'max' => 1440, 'desc' => __( 'Idle time before a cart is considered abandoned (1–1440). 15+ recommended for live stores; use a low value for testing.', 'cart-rescue' ) ),
 					'lost_after_days'       => array( 'type' => 'number', 'label' => __( 'Mark lost after (days)', 'cart-rescue' ), 'min' => 1 ),
 					'capture_guests'        => array( 'type' => 'checkbox', 'label' => __( 'Capture guest carts', 'cart-rescue' ) ),
 					'exclude_admins'        => array( 'type' => 'checkbox', 'label' => __( 'Exclude admins & shop managers', 'cart-rescue' ) ),
