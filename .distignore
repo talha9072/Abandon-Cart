@@ -1,0 +1,13 @@
+/.git
+/.github
+/node_modules
+/tests
+/.distignore
+/.gitignore
+/composer.json
+/composer.lock
+/phpcs.xml.dist
+/phpstan.neon.dist
+/CLAUDE.md
+/ABANDONED_CART_BRIEF.md
+.DS_Store

@@ -1,0 +1,12 @@
+parameters:
+	level: 5
+	paths:
+		- cart-rescue.php
+		- includes
+		- uninstall.php
+	scanDirectories:
+		- ../woocommerce
+	bootstrapFiles:
+		- cart-rescue.php
+	ignoreErrors:
+		- '#Constant (CR_[A-Z_]+|ABSPATH|COOKIEPATH|COOKIE_DOMAIN) not found#'

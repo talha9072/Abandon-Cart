@@ -1,0 +1,54 @@
+/* Cart Rescue — frontend (exit-intent popup). */
+.cr-hp { display: none !important; }
+
+.cr-exit-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba( 0, 0, 0, 0.55 );
+	padding: 20px;
+}
+.cr-exit-modal {
+	position: relative;
+	background: #fff;
+	max-width: 440px;
+	width: 100%;
+	border-radius: 10px;
+	padding: 32px 28px;
+	box-shadow: 0 20px 60px rgba( 0, 0, 0, 0.3 );
+	text-align: center;
+}
+.cr-exit-modal h2 { margin: 0 0 12px; font-size: 22px; }
+.cr-exit-modal p { margin: 0 0 18px; color: #444; }
+.cr-exit-close {
+	position: absolute;
+	top: 10px;
+	right: 14px;
+	background: none;
+	border: 0;
+	font-size: 26px;
+	line-height: 1;
+	cursor: pointer;
+	color: #888;
+}
+.cr-exit-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.cr-exit-form input[type="email"] {
+	flex: 1 1 200px;
+	padding: 12px 14px;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	font-size: 15px;
+}
+.cr-exit-form button {
+	padding: 12px 20px;
+	border: 0;
+	border-radius: 6px;
+	background: #2563eb;
+	color: #fff;
+	font-size: 15px;
+	cursor: pointer;
+}
+.cr-exit-message { margin-top: 12px; color: #16a34a; font-weight: 600; }

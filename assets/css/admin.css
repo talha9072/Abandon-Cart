@@ -1,0 +1,73 @@
+/* Cart Rescue — admin styles. */
+.cr-cards {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 160px, 1fr ) );
+	gap: 14px;
+	margin: 18px 0;
+}
+.cr-card {
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	padding: 16px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.cr-card-win { border-color: #16a34a; box-shadow: 0 0 0 1px #16a34a inset; }
+.cr-card-label { font-size: 12px; text-transform: uppercase; color: #64748b; letter-spacing: .04em; }
+.cr-card-value { font-size: 28px; font-weight: 700; color: #0f172a; }
+.cr-card-sub { font-size: 13px; color: #475569; }
+
+.cr-panel {
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	padding: 16px 20px;
+	margin: 18px 0;
+}
+.cr-panel h2 { margin-top: 0; }
+
+.cr-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media ( max-width: 960px ) { .cr-columns { grid-template-columns: 1fr; } }
+
+.cr-range-form { margin: 12px 0; }
+
+.cr-editor-layout { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: start; }
+@media ( max-width: 1100px ) { .cr-editor-layout { grid-template-columns: 1fr; } }
+.cr-merge-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; }
+.cr-merge-list { list-style: none; margin: 0; padding: 0; max-height: 460px; overflow: auto; }
+.cr-merge-list li { margin-bottom: 10px; }
+.cr-merge-insert { font-family: monospace; font-size: 12px; }
+
+.cr-modal {
+	position: fixed;
+	inset: 0;
+	background: rgba( 0, 0, 0, 0.5 );
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 30px;
+}
+.cr-modal-inner {
+	position: relative;
+	background: #fff;
+	border-radius: 8px;
+	width: 100%;
+	max-width: 720px;
+	padding: 20px;
+}
+.cr-modal-close {
+	position: absolute;
+	top: 8px;
+	right: 12px;
+	border: 0;
+	background: none;
+	font-size: 24px;
+	cursor: pointer;
+}
+
+.cr-drag-handle { color: #94a3b8; }
+.cr-danger { border-color: #dc2626; }
+.cr-cart-detail .widefat th { width: 160px; }
