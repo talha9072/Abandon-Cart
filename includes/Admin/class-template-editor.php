@@ -18,6 +18,13 @@ defined( 'ABSPATH' ) || exit;
 class TemplateEditor {
 
 	/**
+	 * Whether a save just happened this request (for the success notice).
+	 *
+	 * @var bool
+	 */
+	private static $just_saved = false;
+
+	/**
 	 * Render the editor form.
 	 *
 	 * @param int $id Template ID (0 = new).
@@ -26,6 +33,10 @@ class TemplateEditor {
 	public function render( $id ) {
 		$repo = new TemplateRepository();
 		$t    = $id ? $repo->get( $id ) : null;
+
+		if ( self::$just_saved ) {
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Template saved.', 'cart-rescue' ) . '</p></div>';
+		}
 
 		$defaults = array(
 			'id'                 => 0,
@@ -206,12 +217,7 @@ class TemplateEditor {
 			$id = $repo->create( $data );
 		}
 
-		add_action(
-			'admin_notices',
-			function () {
-				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Template saved.', 'cart-rescue' ) . '</p></div>';
-			}
-		);
+		self::$just_saved = true;
 
 		// Redirect to edit view of saved template.
 		$_GET['edit'] = $id;

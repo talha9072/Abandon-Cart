@@ -18,6 +18,13 @@ defined( 'ABSPATH' ) || exit;
 class ToolsPage {
 
 	/**
+	 * Notices collected during action handling, shown in render().
+	 *
+	 * @var array
+	 */
+	private $notices = array();
+
+	/**
 	 * Render + handle tool actions.
 	 *
 	 * @return void
@@ -35,6 +42,9 @@ class ToolsPage {
 		?>
 		<div class="wrap cr-tools">
 			<h1><?php esc_html_e( 'Cart Rescue Tools', 'cart-rescue' ); ?></h1>
+			<?php foreach ( $this->notices as $n ) : ?>
+				<div class="notice notice-<?php echo esc_attr( $n[1] ); ?> is-dismissible"><p><?php echo esc_html( $n[0] ); ?></p></div>
+			<?php endforeach; ?>
 
 			<div class="cr-panel">
 				<h2><?php esc_html_e( 'Export', 'cart-rescue' ); ?></h2>
@@ -257,11 +267,6 @@ class ToolsPage {
 	 * @return void
 	 */
 	private function notice( $message, $type = 'success' ) {
-		add_action(
-			'admin_notices',
-			function () use ( $message, $type ) {
-				printf( '<div class="notice notice-%s is-dismissible"><p>%s</p></div>', esc_attr( $type ), esc_html( $message ) );
-			}
-		);
+		$this->notices[] = array( $message, $type );
 	}
 }
